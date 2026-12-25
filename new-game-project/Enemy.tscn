@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://2oqfqxx5b61g"]
+
+[ext_resource type="Texture2D" uid="uid://bxqqhxlt3nnrj" path="res://brackeys_platformer_assets/sprites/slime_green.png" id="1_s7bn3"]
+[ext_resource type="PackedScene" uid="uid://dqgvg7ek30774" path="res://killzone.tscn" id="2_2hac7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6d4v"]
+atlas = ExtResource("1_s7bn3")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp131"]
+atlas = ExtResource("1_s7bn3")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6do27"]
+atlas = ExtResource("1_s7bn3")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvmyp"]
+atlas = ExtResource("1_s7bn3")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2nxwx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6d4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp131")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6do27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvmyp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52xpa"]
+size = Vector2(10, 12)
+
+[node name="Node2D" type="Node2D" unique_id=771951951]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=579271408]
+sprite_frames = SubResource("SpriteFrames_2nxwx")
+frame_progress = 0.6500816
+
+[node name="killzone" parent="." unique_id=11043938 instance=ExtResource("2_2hac7")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1441993739]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_52xpa")

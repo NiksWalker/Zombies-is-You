@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bvga5b66p22tf"
+path="res://.godot/imported/time_for_adventure.mp3-0361ac0c768cf4c96bd408c4461b4ab8.mp3str"
+
+[deps]
+
+source_file="res://Modular SciFi MegaKit[Standard]/brackeys_platformer_assets/music/time_for_adventure.mp3"
+dest_files=["res://.godot/imported/time_for_adventure.mp3-0361ac0c768cf4c96bd408c4461b4ab8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
