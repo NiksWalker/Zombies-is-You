@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dwod1c8k5hdse" path="res://coin.tscn" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dqgvg7ek30774" path="res://killzone.tscn" id="5_7jktm"]
 [ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://Enemy.tscn" id="6_ryrav"]
+[ext_resource type="FontFile" uid="uid://c43m5hoyt87oa" path="res://brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://cam2eqn1xkwga" path="res://Scripts/score.gd" id="7_j5wjh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_feb5d"]
 texture = ExtResource("2_e2o6t")
@@ -257,3 +259,17 @@ position = Vector2(32, -75)
 
 [node name="Slime" parent="Enemies" unique_id=771951951 instance=ExtResource("6_ryrav")]
 position = Vector2(140, -124)
+
+[node name="Score" type="Node2D" parent="." unique_id=82718135]
+script = ExtResource("7_j5wjh")
+
+[node name="Label" type="Label" parent="Score" unique_id=1904050674]
+offset_left = -146.0
+offset_top = -94.0
+offset_right = -5.0
+offset_bottom = -40.0
+theme_override_fonts/font = ExtResource("7_eow3j")
+theme_override_font_sizes/font_size = 16
+text = "You have collected 0 coins."
+horizontal_alignment = 1
+autowrap_mode = 2
