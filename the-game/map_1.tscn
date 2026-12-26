@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c1wgl4ww7ojp1"]
+
+[node name="Map1" type="Node3D" unique_id=837843852]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=740386735]
+use_collision = true
+size = Vector3(100, 1, 100)
