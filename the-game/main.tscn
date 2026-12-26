@@ -29,6 +29,3 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=201546041 instance=ExtResource("2_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8522681, 0)
 collision_layer = 2
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1573794783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6418005, 0)

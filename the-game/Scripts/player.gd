@@ -1,0 +1,50 @@
+extends CharacterBody3D
+
+@export var camera_3d: Camera3D
+
+const SPEED = 5.0
+const JUMP_VELOCITY = 4.5
+
+var sensitivity = 1
+var rotation_x=0.0
+var rotation_y=0.0
+var sprint=1
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+	
+	# Handle the sprint modifier
+	if Input.is_action_just_pressed("Sprint(Hold)"):
+		sprint = 4
+	elif Input.is_action_just_released("Sprint(Hold)"):
+		sprint = 1
+	
+	# Get the input direction and handle the movement/deceleration.
+	var input_dir := Input.get_vector("Strafe Left", "Strafe Right", "Forward", "Backward")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction and is_on_floor():
+		velocity.x = direction.x * SPEED * sprint
+		velocity.z = direction.z * SPEED * sprint
+	elif is_on_floor():
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotation_y -= event.relative.x * 0.1 * sensitivity
+		rotation_x -= event.relative.y * 0.1 * sensitivity
+		rotation_x = clamp(rotation_x,-90,90)
+		
+		rotation_degrees.y = rotation_y
+		camera_3d.rotation_degrees.x = rotation_x
