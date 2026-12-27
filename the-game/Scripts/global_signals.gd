@@ -1,5 +1,6 @@
 extends Node3D
 var clonecount := 1
+var clonedata = []
 
 signal player_loaded
 signal new_clone_request

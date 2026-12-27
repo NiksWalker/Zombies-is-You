@@ -1,9 +1,7 @@
 extends CharacterBody3D
 
-const Map1 = preload("uid://i48sroxlwkal")
-
 @export var camera_3d: Camera3D
-@export var sensitivity := 1.0
+@export var sensitivity := 0.1
 #@export var respawn_point
 
 # set basic speed attributes
@@ -49,13 +47,14 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0,abs(velocity.z*friction))
 
 	move_and_slide()
+	
 	if Stopwatch.stopwatch_read()>0:
 		GlobalSignals.player_loaded.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		rotation_y -= event.relative.x * 0.1 * sensitivity
-		rotation_x -= event.relative.y * 0.1 * sensitivity
+		rotation_y -= event.relative.x * sensitivity
+		rotation_x -= event.relative.y * sensitivity
 		rotation_x = clamp(rotation_x,-90,90)
 		
 		rotation_degrees.y = rotation_y

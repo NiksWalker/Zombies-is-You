@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://c1wgl4ww7ojp1"]
 
-[ext_resource type="Script" uid="uid://i48sroxlwkal" path="res://map_1.gd" id="1_lolil"]
 [ext_resource type="Material" uid="uid://hyk7dad0vtee" path="res://Assets/new_standard_material_3d.tres" id="1_thia8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lolil"]
 
 [node name="Map1" type="Node3D" unique_id=837843852]
-script = ExtResource("1_lolil")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1063351796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7999999, 0)
 material_override = ExtResource("1_thia8")
 use_collision = true
+collision_mask = 2
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=740386735]
 material_override = ExtResource("1_thia8")

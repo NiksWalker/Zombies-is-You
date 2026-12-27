@@ -1,17 +1,21 @@
 extends CharacterBody3D
 
+var pos = Vector3(0,0,0)
+var data = []
+var move = 0
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
-
+func setup(posit:Vector3,dat:Array):
+	pos = posit
+	data = dat
+	print(dat)
+	
+func _ready() -> void:
+	position=pos
 
 func _physics_process(delta: float) -> void:
-	
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	if data != []:
+		move = move_toward(move,len(data),1)
+		position = data[int(move)-1][0]
+		rotation_degrees = data[int(move)-1][1]
+		if move != len(data):
+			move_and_slide()
