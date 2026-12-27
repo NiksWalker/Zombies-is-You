@@ -1,14 +1,17 @@
 extends Node
 
+signal stopwatch_resetted
+
 var t := 0.0 #time
 var stopwatch_working := false
 
-# Called when the node enters the scene tree for the first time.
+
 func stopwatch_reset() -> void:
 	stopwatch_stop()
 	t = 0
-	print('executed successfully')
-
+	print('reset successfully')
+	stopwatch_resetted.emit()
+	
 func stopwatch_start() -> void:
 	stopwatch_working = true
 
