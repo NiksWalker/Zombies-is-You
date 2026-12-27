@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c1wgl4ww7ojp1" path="res://map_1.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dgirs4r5fk7w4" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://lrvab48sbsv8" path="res://Scripts/Clone/clone_creator.gd" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,5 +28,6 @@ shadow_enabled = true
 [node name="Map1" parent="." unique_id=837843852 instance=ExtResource("1_0xm2m")]
 
 [node name="Player" parent="." unique_id=201546041 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8522681, 0)
-collision_layer = 2
+
+[node name="Cloneloader" type="Node3D" parent="." unique_id=1090289874]
+script = ExtResource("3_h2yge")

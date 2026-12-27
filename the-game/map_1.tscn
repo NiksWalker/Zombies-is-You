@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://c1wgl4ww7ojp1"]
 
+[ext_resource type="Script" uid="uid://i48sroxlwkal" path="res://map_1.gd" id="1_lolil"]
 [ext_resource type="Material" uid="uid://hyk7dad0vtee" path="res://Assets/new_standard_material_3d.tres" id="1_thia8"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lolil"]
+
 [node name="Map1" type="Node3D" unique_id=837843852]
+script = ExtResource("1_lolil")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1063351796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7999999, 0)
@@ -29,3 +33,10 @@ radius = 1.9
 height = 4.05
 sides = 32
 metadata/_edit_lock_ = true
+
+[node name="Respawn" type="Area3D" parent="." unique_id=66550160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57081103, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Respawn" unique_id=1704096566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01652801, 2.2035108, 0)
+shape = SubResource("BoxShape3D_lolil")
