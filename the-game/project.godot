@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Stopwatch="*uid://dja2m0l1kkb4h"
-CloneMovementList="*uid://xkmsafmdsfgk"
 
 [display]
 
