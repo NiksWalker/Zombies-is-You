@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hyk7dad0vtee"]
+
+[ext_resource type="Texture2D" uid="uid://dkuvcg4mn1u8p" path="res://Assets/Fantasy Props MegaKit[Standard]/Textures/T_Trim_Props_Normal.png" id="1_tmft4"]
+
+[resource]
+diffuse_mode = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.9019608, 0.96862745, 1, 1)
+roughness = 0.5
+normal_enabled = true
+normal_scale = 3.71
+normal_texture = ExtResource("1_tmft4")
+clearcoat_roughness = 0.0
+stencil_flags = 2
+stencil_reference = 0
+stencil_outline_thickness = 0.05

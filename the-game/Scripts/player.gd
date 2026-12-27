@@ -1,14 +1,15 @@
 extends CharacterBody3D
 
 @export var camera_3d: Camera3D
+@export var sensitivity := 1.0
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 5
+const sprint_multiplier = 1.5
 
-var sensitivity = 1
-var rotation_x=0.0
-var rotation_y=0.0
-var sprint=1
+var rotation_x = 0.0
+var rotation_y = 0.0
+var sprint = 1
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -21,10 +22,11 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		print(Stopwatch.stopwatch_read())
 	
 	# Handle the sprint modifier
-	if Input.is_action_just_pressed("Sprint(Hold)"):
-		sprint = 4
+	if Input.is_action_just_pressed("Sprint(Hold)") and Input.is_action_pressed('Forward') and not Input.is_action_pressed('Backward'):
+		sprint = sprint_multiplier
 	elif Input.is_action_just_released("Sprint(Hold)"):
 		sprint = 1
 	
@@ -35,8 +37,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction.x * SPEED * sprint
 		velocity.z = direction.z * SPEED * sprint
 	elif is_on_floor():
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0,abs(velocity.x/4))
+		velocity.z = move_toward(velocity.z, 0,abs(velocity.z/4))
 
 	move_and_slide()
 
