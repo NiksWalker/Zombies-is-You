@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://gndmexenm0fk"]
+
+[ext_resource type="Script" uid="uid://sa3oedrp3x03" path="res://Map Resources/pressure_plate.gd" id="1_knrqp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_knrqp"]
+size = Vector3(1.1, 0.3, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wu5s"]
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_knrqp"]
+size = Vector3(1.5, 0.2, 1.4)
+
+[node name="PressurePlate" type="Area3D" unique_id=1852090487]
+collision_mask = 2
+script = ExtResource("1_knrqp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=51752908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04999998, 0)
+shape = SubResource("BoxShape3D_knrqp")
+
+[node name="BaseHitbox" type="CollisionShape3D" parent="." unique_id=521360405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.450581e-09, 0)
+shape = SubResource("BoxShape3D_8wu5s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1133402390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_knrqp")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]
