@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dkcen35f7k5gl"]
+
+[ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_vqwbn"]
+
+[node name="loading_screen" type="Control" unique_id=642887816]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=24108681]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=1106157720]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/CenterContainer" unique_id=761086869]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureRect/CenterContainer/HBoxContainer" unique_id=1713437185]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_vqwbn")
+theme_override_font_sizes/font_size = 48
+text = "Loading"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="TextureRect/CenterContainer/HBoxContainer" unique_id=1330443206]
+layout_mode = 2
+autoplay = true
+loop = true

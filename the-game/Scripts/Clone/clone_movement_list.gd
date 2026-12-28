@@ -27,5 +27,7 @@ func _physics_process(delta: float) -> void:
 	if is_player_loaded:
 		clonelist['clone'+str(clonecount)].append([player.position,player.rotation_degrees,delta])
 		if Input.is_action_just_pressed('Respawn') and clonecount>1:
-			GlobalSignals.clonedata = clonelist['clone'+str(clonecount-1)]
+			GlobalSignals.clonedata['clone'+str(clonecount-1)] = clonelist['clone'+str(clonecount-1)]
+			GlobalSignals.clonecount = clonecount
 			is_player_loaded = false
+			print(GlobalSignals.clonedata)

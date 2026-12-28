@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5cbw0x1476f"]
 
-[ext_resource type="Script" uid="uid://bwhnoogu0jyu1" path="res://Scripts/Clone/clone_movement.gd" id="1_wmkvi"]
+[ext_resource type="Script" uid="uid://bwhnoogu0jyu1" path="res://Scripts/Clone/Clone_movement.gd" id="1_wmkvi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
 

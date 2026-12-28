@@ -1,9 +1,9 @@
 extends Node3D
 var clonecount := 1
-var clonedata = []
+var clonedata = {}
 
 signal player_loaded
-signal new_clone_request
+signal new_clone_request(clonenumber:int)
 
 signal plate_pressed(color:String)
 signal plate_not_pressed(color:String)

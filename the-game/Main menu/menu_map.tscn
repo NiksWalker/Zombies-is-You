@@ -16,9 +16,6 @@ glow_enabled = true
 
 [node name="Menu Map" type="Node3D" unique_id=421784879]
 
-[node name="Player" parent="." unique_id=201546041 instance=ExtResource("1_e6mlb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3.8000002)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=611297475]
 environment = SubResource("Environment_vveqx")
 
@@ -58,5 +55,8 @@ transform = Transform3D(0.7660445, -0.6427876, 0, 0.6427876, 0.7660445, 0, 0, 0,
 operation = 2
 size = Vector3(3.6000001, 2.9, 1)
 
+[node name="Clone" parent="." unique_id=201546041 instance=ExtResource("1_e6mlb")]
+transform = Transform3D(1, -1.4901161e-08, -1.4901161e-08, -1.4901161e-08, 1, -2.9802322e-08, -1.4901161e-08, 0, 1, -0.79999906, 0, 3)
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1389418039]
-transform = Transform3D(-1, 0, -5.9604638e-08, 0, 1, 0, 5.9604638e-08, 0, -1, 0, 1.2, 0)
+transform = Transform3D(-1, 4.440894e-16, -5.9604638e-08, 4.440894e-16, 1, 0, 5.9604638e-08, -2.646979e-23, -1, 0, 1.2, 0)

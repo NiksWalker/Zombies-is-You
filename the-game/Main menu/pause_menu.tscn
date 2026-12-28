@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://b7uympk61dnuy"]
 
-[node name="Pause_Menu" type="Control" unique_id=1443509285]
+[ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_8ve2e"]
+
+[node name="Pause_Menu" type="Control" unique_id=159834078]
+propagate_maximum_size = true
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1457612536]
 propagate_maximum_size = true
@@ -12,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.28627452, 0, 0.047280606, 1)
+color = Color(0.28404373, 0.28627452, 0.26065686, 0.21176471)
 
 [node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1149949843]
 layout_mode = 1
@@ -29,12 +38,29 @@ size_flags_vertical = 17
 
 [node name="CheckButton" type="CheckButton" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1083524083]
 layout_mode = 2
+tooltip_text = "Infinite respawns!!!
+Only works after you've beaten the level
+Have FUN!"
+text = "FUNMODE ;)"
 
-[node name="Button" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=634289090]
+[node name="Resume" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=634289090]
 layout_mode = 2
+tooltip_text = "Absolute peak gameplay!
+How dare you pause the game!"
+theme_override_fonts/font = ExtResource("1_8ve2e")
+theme_override_font_sizes/font_size = 32
+text = "Resume Peak 
+Gameplay"
 
-[node name="Button2" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1604713528]
+[node name="Restart" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1604713528]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8ve2e")
+theme_override_font_sizes/font_size = 32
+text = "Restart Level"
 
-[node name="Button3" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=298207533]
+[node name="Quit" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=298207533]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8ve2e")
+theme_override_font_sizes/font_size = 32
+text = "Quit to Main Menu
+(Booooo)"

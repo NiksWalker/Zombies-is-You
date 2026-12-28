@@ -1,4 +1,4 @@
-extends AnimatableBody3D
+extends StaticBody3D
 
 @export var color := 'color'
 

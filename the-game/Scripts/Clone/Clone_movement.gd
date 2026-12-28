@@ -18,3 +18,5 @@ func _physics_process(delta: float) -> void:
 		rotation_degrees = data[int(move)-1][1]
 		if move != len(data):
 			move_and_slide()
+	if Input.is_action_just_pressed('New Clone'):
+		queue_free()
