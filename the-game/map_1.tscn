@@ -45,5 +45,5 @@ shape = SubResource("BoxShape3D_lolil")
 [node name="PressurePlate" parent="." unique_id=1852090487 instance=ExtResource("1_lolil")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.246668, -0.13113123, -14.224754)
 
-[node name="Draw_bridge" parent="." unique_id=838777274 instance=ExtResource("3_1q0j8")]
-transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 13.27861, 0.21668565, -13.948321)
+[node name="Draw_bridge" parent="." unique_id=185650173 instance=ExtResource("3_1q0j8")]
+transform = Transform3D(0.7660443, 0, 0.6427872, 0, 0.9999995, 0, -0.6427875, 0, 0.76604396, 6.9, -0.1, -6)
