@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ct8h2uec86ydh"]
+
+[ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_e843d"]
+[ext_resource type="Texture2D" uid="uid://dcw88rrxojjt4" path="res://Assets/Fantasy Props MegaKit[Standard]/Textures/buttons and ui.png" id="2_0l3sk"]
+[ext_resource type="Script" uid="uid://bjrby5pwjvg68" path="res://Main menu/start_button.gd" id="3_m0qd8"]
+[ext_resource type="PackedScene" uid="uid://cix42unu0mc6s" path="res://Main menu/menu_map.tscn" id="4_0l3sk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0dlw"]
+atlas = ExtResource("2_0l3sk")
+region = Rect2(164, 194, 45, 29.4189)
+
+[node name="Container" type="Control" unique_id=726203092]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 4469.0
+offset_bottom = 4659.0
+
+[node name="Menu Map" parent="." unique_id=421784879 instance=ExtResource("4_0l3sk")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=256238644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36078432, 0.36078432, 0.36078432, 0.13333334)
+
+[node name="start_button" type="Button" parent="ColorRect" unique_id=1088913696]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 173.0
+offset_right = 469.0196
+offset_bottom = 323.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.365, 1.365)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e843d")
+theme_override_font_sizes/font_size = 32
+text = "Start"
+icon = SubResource("AtlasTexture_t0dlw")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_m0qd8")
+
+[node name="start_button2" type="Button" parent="ColorRect" unique_id=1797087143]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 395.0
+offset_right = 468.0
+offset_bottom = 548.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.365, 1.365)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e843d")
+theme_override_font_sizes/font_size = 32
+text = "Level 
+Select"
+icon = SubResource("AtlasTexture_t0dlw")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_m0qd8")
+
+[node name="start_button3" type="Button" parent="ColorRect" unique_id=664791287]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 617.0
+offset_right = 468.0
+offset_bottom = 768.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.365, 1.365)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e843d")
+theme_override_font_sizes/font_size = 32
+text = "Quit "
+icon = SubResource("AtlasTexture_t0dlw")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_m0qd8")
+
+[connection signal="button_up" from="ColorRect/start_button" to="ColorRect/start_button" method="_on_button_up"]
+[connection signal="button_up" from="ColorRect/start_button2" to="ColorRect/start_button2" method="_on_button_up"]
+[connection signal="button_up" from="ColorRect/start_button3" to="ColorRect/start_button3" method="_on_button_up"]
