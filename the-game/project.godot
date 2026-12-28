@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="The Game"
+config/name="Zombies are You"
 run/main_scene="uid://ca04uqo5fy7qf"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Stopwatch="*uid://dja2m0l1kkb4h"
-CloneMovementList="*uid://xkmsafmdsfgk"
+GlobalSignals="*uid://duuq102n3sclu"
 
 [display]
 
@@ -301,6 +301,48 @@ Menu={
 "physical_keycode": 4194305,
 "key_label": 0,
 "unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 32,
+"key_label": 0,
+"unicode": 32,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+"New Clone"={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 78,
+"key_label": 0,
+"unicode": 110,
 "location": 0,
 "echo": false,
 "script": null

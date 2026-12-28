@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dak6ba5ibuxiv"]
+
+[ext_resource type="Script" uid="uid://bokn7arhe1x1m" path="res://Map Resources/toggling_platforms.gd" id="1_ad6d8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p3pmx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ad6d8"]
+
+[node name="toggling platforms" type="Node3D" unique_id=1891525330]
+script = ExtResource("1_ad6d8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1478602384]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=169154331]
+shape = SubResource("BoxShape3D_p3pmx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2120101938]
+mesh = SubResource("BoxMesh_ad6d8")
