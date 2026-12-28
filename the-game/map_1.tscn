@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c1wgl4ww7ojp1"]
 
+[ext_resource type="PackedScene" uid="uid://gndmexenm0fk" path="res://Map Resources/Pressure Plate.tscn" id="1_lolil"]
 [ext_resource type="Material" uid="uid://hyk7dad0vtee" path="res://Assets/new_standard_material_3d.tres" id="1_thia8"]
+[ext_resource type="PackedScene" uid="uid://diun0qjram6jf" path="res://Map Resources/Draw Bridge.tscn" id="3_1q0j8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lolil"]
 
@@ -39,3 +41,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57081103, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Respawn" unique_id=1704096566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01652801, 2.2035108, 0)
 shape = SubResource("BoxShape3D_lolil")
+
+[node name="PressurePlate" parent="." unique_id=1852090487 instance=ExtResource("1_lolil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.246668, -0.13113123, -14.224754)
+
+[node name="Draw_bridge" parent="." unique_id=838777274 instance=ExtResource("3_1q0j8")]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 13.27861, 0.21668565, -13.948321)

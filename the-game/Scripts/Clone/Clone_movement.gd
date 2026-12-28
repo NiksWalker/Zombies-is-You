@@ -7,7 +7,6 @@ var move = 0
 func setup(posit:Vector3,dat:Array):
 	pos = posit
 	data = dat
-	print(dat)
 	
 func _ready() -> void:
 	position=pos

@@ -13,5 +13,5 @@ func create_new_clone():
 	add_child(CLONE_DUP)
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed('New Clone'):
+	if Input.is_action_pressed('New Clone'):
 		GlobalSignals.new_clone_request.emit()

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://diun0qjram6jf"]
+
+[ext_resource type="Script" uid="uid://mopc0jyrmo6r" path="res://Map Resources/draw_bridge.gd" id="1_4nk2g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bqqra"]
+size = Vector3(2, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cwa5"]
+size = Vector3(2, 0.5, 6)
+
+[sub_resource type="Animation" id="Animation_4kaem"]
+resource_name = "Draw Bridge down"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667),
+"transitions": PackedFloat32Array(1.802501, 0.5743492, 2.0705304),
+"update": 0,
+"values": [Vector3(-1.3962634, 0, 0), Vector3(-0.87266463, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bqqra"]
+resource_name = "Draw Bridge up"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.93333334, 1.5666667),
+"transitions": PackedFloat32Array(1.3660405, 0.5743492, 1.3660403),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.87266463, 0, 0), Vector3(-1.3962634, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0cwa5"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0cwa5"]
+_data = {
+&"Draw Bridge down": SubResource("Animation_4kaem"),
+&"Draw Bridge up": SubResource("Animation_bqqra"),
+&"RESET": SubResource("Animation_0cwa5")
+}
+
+[node name="Draw_bridge" type="AnimatableBody3D" unique_id=185650173]
+transform = Transform3D(1, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+collision_mask = 2
+script = ExtResource("1_4nk2g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=873967976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2351742e-08, 2.7)
+mesh = SubResource("BoxMesh_bqqra")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=927265999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7)
+shape = SubResource("BoxShape3D_0cwa5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1988189660]
+libraries/ = SubResource("AnimationLibrary_0cwa5")

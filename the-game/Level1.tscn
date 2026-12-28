@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://t4uodnsind3y"]
+
+[ext_resource type="Material" uid="uid://hyk7dad0vtee" path="res://Assets/new_standard_material_3d.tres" id="1_kyxg0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lolil"]
+
+[node name="Map1" type="Node3D" unique_id=837843852]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1063351796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7999999, 0)
+material_override = ExtResource("1_kyxg0")
+use_collision = true
+collision_mask = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=740386735]
+material_override = ExtResource("1_kyxg0")
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=752367212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 3.9500003, -21.1)
+material_override = ExtResource("1_kyxg0")
+use_collision = true
+size = Vector3(6.7000003, 7.1, 1)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D2" unique_id=1330598729]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1.9000001, 0, 1, -8.305164e-08, 0.1, -1.4000001, -0.225)
+operation = 2
+radius = 1.9
+height = 4.05
+sides = 32
+
+[node name="Respawn" type="Area3D" parent="." unique_id=66550160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57081103, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Respawn" unique_id=1704096566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01652801, 2.2035108, 0)
+shape = SubResource("BoxShape3D_lolil")
