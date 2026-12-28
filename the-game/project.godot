@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Zombies are You"
-run/main_scene="uid://ca04uqo5fy7qf"
+run/main_scene="uid://ct8h2uec86ydh"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,6 +22,8 @@ GlobalSignals="*uid://duuq102n3sclu"
 
 [display]
 
+window/size/viewport_width=1536
+window/size/viewport_height=864
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
