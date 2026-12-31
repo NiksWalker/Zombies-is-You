@@ -11,15 +11,15 @@ func _ready() -> void:
 	pos = position.y
 	
 #pressing plate
-func _on_body_entered(body: Node3D) -> void:
+func _on_body_entered(_body: Node3D) -> void:
 	entity_count+=1
 
 #unpressing plate
-func _on_body_exited(body: Node3D) -> void:
+func _on_body_exited(_body: Node3D) -> void:
 	entity_count-=1
 
 #checking if no bodies are on plate
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not GlobalSignals.is_game_paused:
 		if entity_count:
 			position.y = pos - 0.1

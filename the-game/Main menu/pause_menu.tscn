@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b7uympk61dnuy"]
 
 [ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_8ve2e"]
+[ext_resource type="Script" uid="uid://xffr560uyeqi" path="res://Main menu/Buttons/resume_game.gd" id="2_rpi1n"]
+[ext_resource type="Script" uid="uid://bgvs6ajf2ibud" path="res://Main menu/Buttons/main_menu_quit.gd" id="2_ubh3x"]
 
 [node name="Pause_Menu" type="Control" unique_id=159834078]
 propagate_maximum_size = true
@@ -51,6 +53,7 @@ theme_override_fonts/font = ExtResource("1_8ve2e")
 theme_override_font_sizes/font_size = 32
 text = "Resume Peak 
 Gameplay"
+script = ExtResource("2_rpi1n")
 
 [node name="Restart" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1604713528]
 layout_mode = 2
@@ -64,3 +67,7 @@ theme_override_fonts/font = ExtResource("1_8ve2e")
 theme_override_font_sizes/font_size = 32
 text = "Quit to Main Menu
 (Booooo)"
+script = ExtResource("2_ubh3x")
+
+[connection signal="button_up" from="ColorRect/CenterContainer/VBoxContainer/Resume" to="ColorRect/CenterContainer/VBoxContainer/Resume" method="_on_button_up"]
+[connection signal="button_up" from="ColorRect/CenterContainer/VBoxContainer/Quit" to="ColorRect/CenterContainer/VBoxContainer/Quit" method="_on_button_up"]

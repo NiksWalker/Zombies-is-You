@@ -13,6 +13,6 @@ func create_new_clone(clone_number):
 		CLONE_DUP.setup(Vector3(0,0,0),GlobalSignals.clonedata['clone'+str(i)])
 		add_child(CLONE_DUP)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed('New Clone') and not GlobalSignals.is_game_paused:
 		GlobalSignals.new_clone_request.emit(GlobalSignals.clonecount)

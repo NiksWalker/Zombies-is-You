@@ -2,8 +2,10 @@
 
 [ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_e843d"]
 [ext_resource type="Texture2D" uid="uid://dcw88rrxojjt4" path="res://Assets/Fantasy Props MegaKit[Standard]/Textures/buttons and ui.png" id="2_0l3sk"]
-[ext_resource type="Script" uid="uid://bjrby5pwjvg68" path="res://Main menu/start_button.gd" id="3_m0qd8"]
+[ext_resource type="Script" uid="uid://bjrby5pwjvg68" path="res://Main menu/Buttons/start_button.gd" id="3_m0qd8"]
 [ext_resource type="PackedScene" uid="uid://cix42unu0mc6s" path="res://Main menu/menu_map.tscn" id="4_0l3sk"]
+[ext_resource type="Script" uid="uid://btahcqednatuh" path="res://Main menu/Buttons/level_select.gd" id="5_m0qd8"]
+[ext_resource type="Script" uid="uid://dkiquqst0rojw" path="res://Main menu/Buttons/exit_to_desktop.gd" id="6_is1af"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t0dlw"]
 atlas = ExtResource("2_0l3sk")
@@ -39,11 +41,12 @@ theme_override_fonts/font = ExtResource("1_e843d")
 theme_override_font_sizes/font_size = 32
 text = "Start"
 icon = SubResource("AtlasTexture_t0dlw")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_m0qd8")
 
-[node name="start_button2" type="Button" parent="ColorRect" unique_id=1797087143]
+[node name="level_select" type="Button" parent="ColorRect" unique_id=1797087143]
 layout_mode = 0
 offset_left = 170.0
 offset_top = 395.0
@@ -57,8 +60,10 @@ theme_override_font_sizes/font_size = 32
 text = "Level 
 Select"
 icon = SubResource("AtlasTexture_t0dlw")
+flat = true
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("5_m0qd8")
 
 [node name="Quit" type="Button" parent="ColorRect" unique_id=664791287]
 layout_mode = 0
@@ -73,9 +78,11 @@ theme_override_fonts/font = ExtResource("1_e843d")
 theme_override_font_sizes/font_size = 32
 text = "Quit "
 icon = SubResource("AtlasTexture_t0dlw")
+flat = true
 icon_alignment = 1
 expand_icon = true
+script = ExtResource("6_is1af")
 
 [connection signal="button_up" from="ColorRect/start_button" to="ColorRect/start_button" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/start_button2" to="ColorRect/start_button2" method="_on_button_up"]
+[connection signal="button_up" from="ColorRect/level_select" to="ColorRect/level_select" method="_on_button_up"]
 [connection signal="button_up" from="ColorRect/Quit" to="ColorRect/Quit" method="_on_button_up"]
