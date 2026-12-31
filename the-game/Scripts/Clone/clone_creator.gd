@@ -10,9 +10,9 @@ func _ready() -> void:
 func create_new_clone(clone_number):
 	for i in range(1,clone_number):
 		CLONE_DUP = CLONE.instantiate()
-		CLONE_DUP.setup(Vector3(0,2,0),GlobalSignals.clonedata['clone'+str(i)])
+		CLONE_DUP.setup(Vector3(0,0,0),GlobalSignals.clonedata['clone'+str(i)])
 		add_child(CLONE_DUP)
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed('New Clone'):
+	if Input.is_action_just_pressed('New Clone') and not GlobalSignals.is_game_paused:
 		GlobalSignals.new_clone_request.emit(GlobalSignals.clonecount)

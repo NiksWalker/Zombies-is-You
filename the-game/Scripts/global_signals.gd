@@ -1,6 +1,9 @@
 extends Node3D
 var clonecount := 1
 var clonedata = {}
+var is_game_paused := true
+var current_lvl : int
+var is_player_loaded := false
 
 signal player_loaded
 signal new_clone_request(clonenumber:int)

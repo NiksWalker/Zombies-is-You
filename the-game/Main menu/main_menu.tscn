@@ -59,9 +59,8 @@ Select"
 icon = SubResource("AtlasTexture_t0dlw")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("3_m0qd8")
 
-[node name="start_button3" type="Button" parent="ColorRect" unique_id=664791287]
+[node name="Quit" type="Button" parent="ColorRect" unique_id=664791287]
 layout_mode = 0
 offset_left = 169.0
 offset_top = 617.0
@@ -76,8 +75,7 @@ text = "Quit "
 icon = SubResource("AtlasTexture_t0dlw")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("3_m0qd8")
 
 [connection signal="button_up" from="ColorRect/start_button" to="ColorRect/start_button" method="_on_button_up"]
 [connection signal="button_up" from="ColorRect/start_button2" to="ColorRect/start_button2" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/start_button3" to="ColorRect/start_button3" method="_on_button_up"]
+[connection signal="button_up" from="ColorRect/Quit" to="ColorRect/Quit" method="_on_button_up"]
