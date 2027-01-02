@@ -1,4 +1,4 @@
-extends AnimatableBody3D
+extends StaticBody3D
 
 @export var color := 'color'
 
@@ -30,11 +30,12 @@ func lower_bridge(clr):
 
 # handles opening and closing
 func _physics_process(delta: float) -> void:
-	if rotation_degrees.x < 0 and rotation_degrees.x > -80:
-		angular_speed = move_toward(angular_speed,max_angular_speed*opening,max_angular_acceleration)
-	else:
-		angular_speed = opening*5
-	rotation_degrees.x = move_toward(rotation_degrees.x,(opening-1)*40,opening*angular_speed*delta)
+	if not GlobalSignals.is_game_paused:
+		if rotation_degrees.x < 0 and rotation_degrees.x > -80:
+			angular_speed = move_toward(angular_speed,max_angular_speed*opening,max_angular_acceleration)
+		else:
+			angular_speed = opening*5
+		rotation_degrees.x = move_toward(rotation_degrees.x,(opening-1)*40,opening*angular_speed*delta)
 
 		
 		

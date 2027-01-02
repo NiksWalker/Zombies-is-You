@@ -7,7 +7,6 @@ var clonelist := {'clone1':[],
 }
 var action
 var clonecount = 1
-var is_player_loaded := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,17 +14,17 @@ func _ready() -> void:
 	GlobalSignals.player_loaded.connect(playerloaded)
 
 func playerloaded():
-	is_player_loaded = true
+	GlobalSignals.is_player_loaded = true
 # called to create a new clone in the dictionary
 func start_new_clonelist():
 	clonecount+=1
 	clonelist['clone'+str(clonecount)] = []
-	print(clonelist.keys())
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if is_player_loaded:
+	if GlobalSignals.is_player_loaded and not GlobalSignals.is_game_paused:
 		clonelist['clone'+str(clonecount)].append([player.position,player.rotation_degrees,delta])
 		if Input.is_action_just_pressed('Respawn') and clonecount>1:
-			GlobalSignals.clonedata = clonelist['clone'+str(clonecount-1)]
-			is_player_loaded = false
+			GlobalSignals.clonedata['clone'+str(clonecount-1)] = clonelist['clone'+str(clonecount-1)]
+			GlobalSignals.clonecount = clonecount
+			GlobalSignals.is_player_loaded = false

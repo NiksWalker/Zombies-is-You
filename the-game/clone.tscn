@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://5cbw0x1476f"]
 
-[ext_resource type="Script" uid="uid://bwhnoogu0jyu1" path="res://Scripts/Clone/clone_movement.gd" id="1_wmkvi"]
+[ext_resource type="Script" uid="uid://bwhnoogu0jyu1" path="res://Scripts/Clone/Clone_movement.gd" id="1_wmkvi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+radius = 0.4
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_cqhld"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_lolil"]
-top_radius = 0.05
-bottom_radius = 0.05
-height = 0.6
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ocnjx"]
 
 [node name="Clone" type="CharacterBody3D" unique_id=201546041]
 collision_layer = 2
@@ -19,10 +15,6 @@ script = ExtResource("1_wmkvi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_0xm2m")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1118244562]
+[node name="CollisionShape3D2" type="MeshInstance3D" parent="." unique_id=445359291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_cqhld")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1422909230]
-transform = Transform3D(-5.3290705e-15, 1.1920929e-07, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, 1.1920929e-07, -5.960466e-09, 1.7, -0.70000005)
-mesh = SubResource("CylinderMesh_lolil")
+mesh = SubResource("CapsuleMesh_ocnjx")

@@ -10,7 +10,7 @@ size = Vector3(2, 0.5, 6)
 
 [node name="Node3D" type="Node3D" unique_id=1879051301]
 
-[node name="Draw_bridge" type="AnimatableBody3D" parent="." unique_id=185650173]
+[node name="Draw_bridge" type="StaticBody3D" parent="." unique_id=1960293123]
 transform = Transform3D(1, 0, 0, 0, 0.17364818, 0.98480743, 0, -0.98480743, 0.17364818, 0, 0, 0)
 collision_mask = 2
 script = ExtResource("1_4nk2g")
