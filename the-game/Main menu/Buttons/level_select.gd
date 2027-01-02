@@ -1,8 +1,7 @@
 extends Button
 
-func _on_button_up() -> void:
-	get_tree().change_scene_to_file("res://Main menu/level_select.tscn")
+var level_select = preload("res://Main menu/level_select.tscn")
 
-func process_input():
-	if Input.is_action_just_pressed('Menu'):
-		get_tree().change_scene_to_file("res://Main menu/level_select.tscn")
+func _on_button_up() -> void:
+	get_parent().get_parent().add_child(level_select.instantiate())
+	get_parent().queue_free()

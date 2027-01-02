@@ -5,8 +5,8 @@ extends CharacterBody3D
 #@export var respawn_point
 
 # set basic speed attributes
-const SPEED = 5.0
-const JUMP_VELOCITY = 5
+const SPEED = 3
+const JUMP_VELOCITY = 3.5
 const sprint_multiplier = 1.5
 
 # initialising variables
@@ -21,6 +21,7 @@ var friction_multiplier := 1.0
 
 # To capture the mouse at the centre of screen and hide it
 func _ready() -> void:
+	position = Vector3(0,0.8,0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:

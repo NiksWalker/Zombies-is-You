@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var pos = Vector3(0,0,0)
+var pos = Vector3(0,0.8,0)
 var data = []
 var move = 0
 

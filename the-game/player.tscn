@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://xkmsafmdsfgk" path="res://Scripts/Clone/clone_movement_list.gd" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+radius = 0.4
 
 [node name="Player" type="CharacterBody3D" unique_id=201546041 node_paths=PackedStringArray("camera_3d")]
 collision_layer = 2
@@ -15,7 +16,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_0xm2m")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=422214463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8000001, 0)
 
-[node name="Node3D" type="Node3D" parent="." unique_id=1090098138]
+[node name="Cloning Recorder" type="Node3D" parent="." unique_id=1090098138]
 script = ExtResource("2_onrkg")

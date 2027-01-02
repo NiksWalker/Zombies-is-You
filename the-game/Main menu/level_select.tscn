@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://4s3b31g7xqvo"]
 
 [ext_resource type="FontFile" uid="uid://uf3gwssis6dd" path="res://Assets/fonts/PixelOperator8.ttf" id="1_7ry71"]
-[ext_resource type="PackedScene" uid="uid://cix42unu0mc6s" path="res://Main menu/menu_map.tscn" id="1_nqtn5"]
 [ext_resource type="Texture2D" uid="uid://dcw88rrxojjt4" path="res://Assets/Fantasy Props MegaKit[Standard]/Textures/buttons and ui.png" id="2_e1562"]
 [ext_resource type="Script" uid="uid://bx07h5gv7he51" path="res://Main menu/Buttons/back_to_main_menu.gd" id="4_kuq66"]
 
@@ -9,16 +8,7 @@
 atlas = ExtResource("2_e1562")
 region = Rect2(164, 194, 45, 29.4189)
 
-[node name="Container" type="Control" unique_id=726203092]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 4469.0
-offset_bottom = 4659.0
-
-[node name="Menu Map" parent="." unique_id=421784879 instance=ExtResource("1_nqtn5")]
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=256238644]
-layout_mode = 1
+[node name="ColorRect" type="ColorRect" unique_id=256238644]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -26,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36078432, 0.36078432, 0.36078432, 0.13333334)
 
-[node name="tutorial" type="Button" parent="ColorRect" unique_id=815124232]
+[node name="tutorial" type="Button" parent="." unique_id=815124232]
 layout_mode = 0
 offset_left = 593.0
 offset_top = 82.0
@@ -43,7 +33,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="level1" type="Button" parent="ColorRect" unique_id=664791287]
+[node name="level1" type="Button" parent="." unique_id=664791287]
 layout_mode = 0
 offset_left = 195.0
 offset_top = 241.0
@@ -60,7 +50,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="level2" type="Button" parent="ColorRect" unique_id=1088913696]
+[node name="level2" type="Button" parent="." unique_id=1088913696]
 layout_mode = 0
 offset_left = 595.0
 offset_top = 365.0
@@ -77,7 +67,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="level3" type="Button" parent="ColorRect" unique_id=1204815909]
+[node name="level3" type="Button" parent="." unique_id=1204815909]
 layout_mode = 0
 offset_left = 986.0
 offset_top = 246.0
@@ -94,7 +84,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="back_to_main_menu" type="Button" parent="ColorRect" unique_id=1797087143]
+[node name="back_to_main_menu" type="Button" parent="." unique_id=1797087143]
 layout_mode = 0
 offset_left = 597.0
 offset_top = 642.0
@@ -112,8 +102,8 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_kuq66")
 
-[connection signal="button_up" from="ColorRect/tutorial" to="ColorRect/tutorial" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/level1" to="ColorRect/level1" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/level2" to="ColorRect/level2" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/level3" to="ColorRect/level3" method="_on_button_up"]
-[connection signal="button_up" from="ColorRect/back_to_main_menu" to="ColorRect/back_to_main_menu" method="_on_button_up"]
+[connection signal="button_up" from="tutorial" to="tutorial" method="_on_button_up"]
+[connection signal="button_up" from="level1" to="level1" method="_on_button_up"]
+[connection signal="button_up" from="level2" to="level2" method="_on_button_up"]
+[connection signal="button_up" from="level3" to="level3" method="_on_button_up"]
+[connection signal="button_up" from="back_to_main_menu" to="back_to_main_menu" method="_on_button_up"]

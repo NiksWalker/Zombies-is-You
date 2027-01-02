@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cix42unu0mc6s"]
 
-[ext_resource type="PackedScene" uid="uid://5cbw0x1476f" path="res://clone.tscn" id="1_e6mlb"]
+[ext_resource type="PackedScene" uid="uid://b8wh2krrowi65" path="res://Zombie.tscn" id="1_e6mlb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e6mlb"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -55,8 +55,8 @@ transform = Transform3D(0.7660445, -0.6427876, 0, 0.6427876, 0.7660445, 0, 0, 0,
 operation = 2
 size = Vector3(3.6000001, 2.9, 1)
 
-[node name="Clone" parent="." unique_id=201546041 instance=ExtResource("1_e6mlb")]
-transform = Transform3D(1, -1.4901161e-08, -1.4901161e-08, -1.4901161e-08, 1, -2.9802322e-08, -1.4901161e-08, 0, 1, -0.79999906, 0, 3)
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1389418039]
 transform = Transform3D(-1, 4.440894e-16, -5.9604638e-08, 4.440894e-16, 1, 0, 5.9604638e-08, -2.646979e-23, -1, 0, 1.2, 0)
+
+[node name="AuxScene" parent="." unique_id=1211644422 instance=ExtResource("1_e6mlb")]
+transform = Transform3D(-1.1128328, 3.4987397e-15, 0.19622248, 3.5527135e-15, 1.13, 0, -0.19622248, 6.1692237e-16, -1.1128328, -1.3000001, 1, 3.8000002)
